@@ -27,10 +27,11 @@ jobs:
       PR_URL: ${{ github.event.pull_request.html_url }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
-      # Skipped when someone else pushed last, which leaves the outputs empty.
+      # Skipped when someone else pushed last or added a commit, which leaves
+      # the outputs empty.
       - name: Read what the pull request updates
         id: metadata
-        if: github.actor == 'dependabot[bot]'
+        if: github.actor == 'dependabot[bot]' && github.event.pull_request.commits == 1
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
 
       # CI exercises minor and patch updates of Bun packages. It does not
@@ -42,9 +43,10 @@ jobs:
           && contains(fromJSON('["version-update:semver-minor", "version-update:semver-patch"]'), steps.metadata.outputs.update-type)
         run: gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
 
-      # Auto-merge outlives the push that turned it on, so turn it off here.
+      # Auto-merge outlives the push that turned it on, so turn it off here,
+      # also when a step above failed.
       - name: Leave everything else to a person
-        if: steps.enable.outcome == 'skipped'
+        if: ${{ !cancelled() && steps.enable.outcome != 'success' }}
         run: |
           if [ "$(gh pr view "$PR_URL" --json autoMergeRequest --jq '.autoMergeRequest != null')" = true ]; then
             gh pr merge --disable-auto "$PR_URL"

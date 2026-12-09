@@ -27,7 +27,7 @@ jobs:
       # CI exercises minor and patch updates of Bun packages. It does not
       # exercise the release workflow, so updates of Actions wait for a person.
       - name: Merge once the required checks pass
-        if: >-
+        if: |-
           steps.metadata.outputs.package-ecosystem == 'bun'
           && contains(fromJSON('["version-update:semver-minor", "version-update:semver-patch"]'), steps.metadata.outputs.update-type)
         env:

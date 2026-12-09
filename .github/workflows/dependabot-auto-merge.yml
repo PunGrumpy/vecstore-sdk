@@ -5,32 +5,47 @@ on:
     branches:
       - main
 
+# A push to the pull request replaces the run for its older head.
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
   auto-merge:
-    name: Enable auto-merge
+    name: Set auto-merge
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # Dependabot must be both the author and the last to push, so a commit
-    # someone adds to its branch waits for a person.
-    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.actor == 'dependabot[bot]'
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
     permissions:
       contents: write
       pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_URL: ${{ github.event.pull_request.html_url }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
+      # Skipped when someone else pushed last, which leaves the outputs empty.
       - name: Read what the pull request updates
         id: metadata
+        if: github.actor == 'dependabot[bot]'
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
 
       # CI exercises minor and patch updates of Bun packages. It does not
       # exercise the release workflow, so updates of Actions wait for a person.
       - name: Merge once the required checks pass
+        id: enable
         if: |-
           steps.metadata.outputs.package-ecosystem == 'bun'
           && contains(fromJSON('["version-update:semver-minor", "version-update:semver-patch"]'), steps.metadata.outputs.update-type)
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-        run: gh pr merge --auto --squash "$PR_URL"
+        run: gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
+
+      # Auto-merge outlives the push that turned it on, so turn it off here.
+      - name: Leave everything else to a person
+        if: steps.enable.outcome == 'skipped'
+        run: |
+          if [ "$(gh pr view "$PR_URL" --json autoMergeRequest --jq '.autoMergeRequest != null')" = true ]; then
+            gh pr merge --disable-auto "$PR_URL"
+          fi

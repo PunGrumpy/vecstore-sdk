@@ -27,7 +27,7 @@
       "name": "web",
       "version": "0.1.0",
       "dependencies": {
-        "@vgpu/wgsl": "0.7.0",
+        "@vgpu/wgsl": "0.7.1",
         "cn": "^0.5.2",
         "fumadocs-core": "16.18.4",
         "fumadocs-mdx": "15.5.3",
@@ -37,7 +37,7 @@
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "tw-animate-css": "1.5.0",
-        "vgpu": "0.7.0",
+        "vgpu": "0.7.1",
         "zod": "^4.4.3",
       },
       "devDependencies": {
@@ -843,15 +843,15 @@
 
     "@upstash/vector": ["@upstash/vector@1.2.3", "", {}, "sha512-yXsWKeuHNYyH72BcSZd3bV5ZD5MybAoTvKxkMaeV2UzuGfNzbHBVh5eO+ysTWTFAf8I9XcOueF4tZfAGjCa4Iw=="],
 
-    "@vgpu/adapter-mock": ["@vgpu/adapter-mock@0.7.0", "", { "dependencies": { "@vgpu/core": "0.7.0" } }, "sha512-7EF20BrECSlJ1HZUPIGba48eS9XSyyWXc0kBZZqlyWEPHz62v61E1fmnX+ceBTqQTNXlCsWQA/+0eIWB1VQekg=="],
+    "@vgpu/adapter-mock": ["@vgpu/adapter-mock@0.7.1", "", { "dependencies": { "@vgpu/core": "0.7.1" } }, "sha512-A9SXOp6Yvs98g+4eZSmazYBrG7RjAd+p7mMdLL1bwS9BqK2USEYOTf4+KeULqtnA7yy+phwLpqm5+ZnoAGHf5Q=="],
 
-    "@vgpu/adapter-node": ["@vgpu/adapter-node@0.7.0", "", { "dependencies": { "@vgpu/core": "0.7.0", "webgpu": "0.4.0" } }, "sha512-Vkvd30e4NitTigoLZaAniK+X8CyuerzvsGpN4ueadgSNmWy6FJm+mZ/nOMulik1n6N6ahRvjVyeSdwDNsB0/Qg=="],
+    "@vgpu/adapter-node": ["@vgpu/adapter-node@0.7.1", "", { "dependencies": { "@vgpu/core": "0.7.1", "webgpu": "0.4.0" } }, "sha512-t933oqkTyw3jR9H521h3x+e2DjObCtCU+wRVD5DLME4JgqiCUvCV2DoW4Kz57w2L02xJ6qUjbBn8jJ2+0VjI+Q=="],
 
-    "@vgpu/core": ["@vgpu/core@0.7.0", "", { "dependencies": { "@vgpu/wgsl": "0.7.0" } }, "sha512-YQ68gry4MNeHFbla1SoYxIhxr68/dcMCkG0Hq9WNNPtq19O8iW0Uz2Kx26kut9q+f4MeVb32gLXGE80Y0hSXFw=="],
+    "@vgpu/core": ["@vgpu/core@0.7.1", "", { "dependencies": { "@vgpu/wgsl": "0.7.1" } }, "sha512-FFPhypnljvrUXehC+qD9TeXEFy1RhpMR4BZgA8rSp+Zf5vjdgYiseEwW9kXkxScKsXOwxRZhX0p3B03qHZ+iTg=="],
 
-    "@vgpu/wgsl": ["@vgpu/wgsl@0.7.0", "", { "dependencies": { "@vgpu/wgsl-std": "0.7.0" }, "peerDependencies": { "@vgpu/adapter-node": ">=0.1.6 <1.0.0 || ^0.5.0-rc.0 || ^0.6.0-rc.0 || ^0.7.0-rc.0" }, "optionalPeers": ["@vgpu/adapter-node"] }, "sha512-wlfaiiOlff/aT3FjygTD/RCB1NxtgXF0sNd9NmfmaFSe0ix6pRuNHLB2LD1Ws3fsCFiVyg1lmxdIjmABgSofQA=="],
+    "@vgpu/wgsl": ["@vgpu/wgsl@0.7.1", "", { "dependencies": { "@vgpu/wgsl-std": "0.7.1" }, "peerDependencies": { "@vgpu/adapter-node": ">=0.1.6 <1.0.0 || ^0.5.0-rc.0 || ^0.6.0-rc.0 || ^0.7.0-rc.0" }, "optionalPeers": ["@vgpu/adapter-node"] }, "sha512-s9DHJiMWfltMGj9zlLIcBXAJBOW96Wh+6hEjLwHQtlJKljKnhVCaup1STI0M/pzj3+bAQH5LWKKLCVWc+Ey4IQ=="],
 
-    "@vgpu/wgsl-std": ["@vgpu/wgsl-std@0.7.0", "", {}, "sha512-hgGlp+GEc1gUJvaVBU5baTK76upvKZrbBX0pdVTfo58W2bXojNxr9QmBiVvRLGiDA8GQZxvQfndhG8mKS94iLg=="],
+    "@vgpu/wgsl-std": ["@vgpu/wgsl-std@0.7.1", "", {}, "sha512-W9aoVpXEKNlkg30IOaWxDCLweTWbIrVpyb5mgdGDaDZU3em21d0cs8MZ0r3V040fXXid7I0OpDpjzcjd/bdNJg=="],
 
     "@webgpu/types": ["@webgpu/types@0.1.74", "", {}, "sha512-lgiI4hbuLcI9unnm2cL/tvCaQU45dp0xcLWJh5uB/9MBGvIA4F8XIk7nSiBeg+K4xWGYwgZKn80LmERI5CxoTA=="],
 
@@ -2001,7 +2001,7 @@
 
     "vfile-message": ["vfile-message@4.0.3", "", { "dependencies": { "@types/unist": "^3.0.0", "unist-util-stringify-position": "^4.0.0" } }, "sha512-QTHzsGd1EhbZs4AsQ20JX1rC3cOlt/IWJruk893DfLRr57lcnOeMaWG4K0JrRta4mIJZKth2Au3mM3u03/JWKw=="],
 
-    "vgpu": ["vgpu@0.7.0", "", { "dependencies": { "@modelcontextprotocol/server": "2.0.0", "@vgpu/adapter-mock": "0.7.0", "@vgpu/adapter-node": "0.7.0", "@vgpu/core": "0.7.0", "@vgpu/wgsl": "0.7.0", "@vgpu/wgsl-std": "0.7.0", "@webgpu/types": "^0.1.69", "pixelmatch": "^7.2.0", "pngjs": "^7.0.0", "wgpu-matrix": "^3.4.2", "zod": "^4.4.3" }, "peerDependencies": { "three": ">=0.180.0 <0.200.0" }, "optionalPeers": ["three"], "bin": { "vgpu": "bin/vgpu.js" } }, "sha512-S3kedMKBznJ+RSje3sIwptRE1Xq2If4rPEMxLykClC7eYiLFWoXCkX6Mh49CegMS0SYpKnlIKF/qfGbLnjCxSg=="],
+    "vgpu": ["vgpu@0.7.1", "", { "dependencies": { "@modelcontextprotocol/server": "2.0.0", "@vgpu/adapter-mock": "0.7.1", "@vgpu/adapter-node": "0.7.1", "@vgpu/core": "0.7.1", "@vgpu/wgsl": "0.7.1", "@vgpu/wgsl-std": "0.7.1", "@webgpu/types": "^0.1.69", "pixelmatch": "^7.2.0", "pngjs": "^7.0.0", "wgpu-matrix": "^3.4.2", "zod": "^4.4.3" }, "peerDependencies": { "three": ">=0.180.0 <0.200.0" }, "optionalPeers": ["three"], "bin": { "vgpu": "bin/vgpu.js" } }, "sha512-nVP/R+yUupLwEE2tFT0p9ER5BwCiUtApxwYxf4j09NOXCOTWtIBJb8MeROllvqyX1AreOmncwVfYnUQKog9zgA=="],
 
     "web": ["web@workspace:apps/web"],
 
